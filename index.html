@@ -26,6 +26,7 @@
         <nav class="view-tabs" aria-label="Planner sections">
           <button class="view-tab is-active" type="button" data-view="today" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span> Today</button>
           <button class="view-tab" type="button" data-view="routines"><span class="nav-icon" aria-hidden="true">☷</span> Routines</button>
+          <button class="view-tab" type="button" data-view="upcoming"><span class="nav-icon" aria-hidden="true">▣</span> Upcoming</button>
           <button class="view-tab" type="button" data-view="home"><span class="nav-icon" aria-hidden="true">⌂</span> Home</button>
           <button class="view-tab" type="button" data-view="away"><span class="nav-icon" aria-hidden="true">◷</span> Time away</button>
         </nav>
@@ -49,7 +50,6 @@
             <button class="text-button" id="reset-button" type="button">Reset today</button>
           </div>
           <ul class="task-list" id="task-list" aria-live="polite"></ul>
-          <p class="privacy-note" id="status-note" role="status">Saved on this device only.</p>
         </div>
         <div class="today-side">
           <div class="notice-stack">
@@ -102,9 +102,29 @@
             <h2 id="routines-heading">Your routines</h2>
           </div>
         </div>
-        <p class="section-copy">Work prep is set for Sunday through Wednesday nights. Cleaning is a short room reset, spread across the week. Change any days or pause rules below.</p>
+        <p class="section-copy">Edit the suggested schedules to suit your household. Calendar exports repeat weekly and do not follow vacation or holiday pauses; confirm alerts in your phone calendar.</p>
         <form class="routine-editor new-routine-form" id="new-routine-form"></form>
         <div class="routine-list" id="routine-list"></div>
+      </section>
+
+      <section id="upcoming-view" class="view-panel" aria-labelledby="upcoming-heading" hidden>
+        <div class="section-heading page-heading">
+          <div>
+            <p class="eyebrow">KEEP THE IMPORTANT THINGS IN SIGHT</p>
+            <h2 id="upcoming-heading">Appointments &amp; bills</h2>
+          </div>
+        </div>
+        <p class="section-copy">Add upcoming items here. Use “Phone calendar” to import a reminder into your calendar app; confirm its alert there. Changes here don't update calendar events already imported.</p>
+        <form class="vacation-form" id="upcoming-form">
+          <label><span>What is it?</span><input name="title" maxlength="100" placeholder="e.g. dentist, electricity bill" required></label>
+          <div class="date-fields">
+            <label><span>Type</span><select name="category"><option value="appointment">Appointment</option><option value="bill">Bill</option><option value="other">Other</option></select></label>
+            <label><span>Date</span><input type="date" name="date" required></label>
+            <label><span>Time</span><input type="time" name="time" required value="09:00"></label>
+          </div>
+          <button class="primary-button" type="submit">Add upcoming item</button>
+        </form>
+        <div id="upcoming-list" class="upcoming-list"></div>
       </section>
 
       <section id="home-view" class="view-panel" aria-labelledby="home-heading" hidden>
@@ -233,9 +253,10 @@
         <div class="vacation-list" id="vacation-list"></div>
       </section>
 
-      <footer class="footer-note">Steady is better than perfect.</footer>
+      <footer class="footer-note"><span>Steady is better than perfect.</span><span class="privacy-note" id="status-note" role="status">Saved on this device only.</span></footer>
     </main>
     <script src="./planner.js" defer></script>
+    <script src="./calendar.js" defer></script>
     <script src="./home.js" defer></script>
     <script src="./app.js" defer></script>
   </body>

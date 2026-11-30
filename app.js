@@ -56,6 +56,16 @@ const cleaningRoutineTemplates = [
   { title: "10-minute living room 2 reset", days: [6], time: "10:00", category: "cleaning" },
 ].map((routine) => ({ ...routine, skipOnVacation: true, skipOnHoliday: true }));
 
+const resetRoutineTemplates = [
+  { title: "Check tomorrow's calendar and family needs", days: [0, 1, 2, 3], time: "20:00", category: "family", skipOnVacation: true },
+  { title: "Quick kitchen reset", days: [0, 1, 2, 3, 4, 5, 6], time: "19:30", category: "cleaning", skipOnVacation: true },
+  { title: "Plan meals and check pantry before shopping", days: [5], time: "10:00", category: "home", skipOnVacation: true },
+  { title: "Do laundry and check kids' clothes for fit and shortages", days: [5], time: "10:00", category: "family", skipOnVacation: true },
+  { title: "Review appointments, school needs and upcoming bills", days: [5], time: "10:00", category: "home", skipOnVacation: false },
+  { title: "Take out trash and recycling", days: [5], time: "10:00", category: "home", skipOnVacation: true },
+  { title: "Declutter a little or prepare a donation", days: [5], time: "10:00", category: "home", skipOnVacation: true },
+].map((routine) => ({ ...routine, skipOnHoliday: false }));
+
 function makeId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
@@ -159,6 +169,8 @@ function loadState() {
           inventory: Array.isArray(parsed.inventory) ? parsed.inventory : [],
           shoppingList: Array.isArray(parsed.shoppingList) ? parsed.shoppingList : [],
           donationPile: Array.isArray(parsed.donationPile) ? parsed.donationPile : [],
+          upcoming: Array.isArray(parsed.upcoming) ? parsed.upcoming : [],
+          resetRoutinesAdded: parsed.resetRoutinesAdded === true,
         };
       }
       throw new Error("Saved life planner has an invalid format.");
@@ -194,6 +206,11 @@ function loadState() {
 }
 
 let state = loadState();
+if (!state.resetRoutinesAdded) {
+  state.routines.push(...resetRoutineTemplates.map(createRoutine));
+  state.resetRoutinesAdded = true;
+}
+if (!state.upcoming) state.upcoming = [];
 
 function saveState() {
   const today = Planner.dateKey();
@@ -619,6 +636,17 @@ function renderRoutines() {
       renderToday();
     });
     actions.append(edit, remove);
+    if (routine.time) {
+      const calendar = document.createElement("button");
+      calendar.className = "secondary-button compact-button";
+      calendar.type = "button";
+      calendar.textContent = "Calendar";
+      calendar.setAttribute("aria-label", `Add ${routine.title} to phone calendar`);
+      calendar.addEventListener("click", () => {
+        window.SteadyDaysCalendar.downloadRoutine(routine);
+      });
+      actions.insertBefore(calendar, remove);
+    }
     card.append(top, flags, actions);
     elements.routineList.append(card);
   }
@@ -792,6 +820,7 @@ renderRoutines();
 renderVacations();
 saveState();
 window.SteadyDaysHome.initialize(state, saveState, Planner.dateKey(), formatDate);
+window.SteadyDaysCalendar.initialize(state, saveState);
 updateReminderStatus();
 checkDueReminders();
 

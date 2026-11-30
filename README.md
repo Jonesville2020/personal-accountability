@@ -19,6 +19,18 @@ for phone alerts. Notifications depend on browser support and permission, and
 are only checked while the app is open; this static site cannot guarantee
 alarms when the browser or phone has closed it.
 
+The weekly reset is seeded for Friday, with nightly prep Sunday through
+Wednesday; change the days and times under **Routines**. The **Upcoming** page
+tracks appointments and bills, including past-due and completed items. These
+are one-time entries; add a new date for the next bill.
+
+Use **Phone calendar** on an upcoming item or **Calendar** on a routine to
+download an `.ics` file, then open it in your phone calendar and confirm the
+15-minute alert. Routine exports repeat weekly, but holiday and vacation pause
+rules are not included. Changes made in the app do not update previously
+imported calendar events; edit or remove those in the calendar app.
+Calendar applications may handle imported alerts differently.
+
 The **Home** page tracks pantry, household, and clothing items by quantity,
 shop-at threshold, desired amount to keep, use-by date, person, and clothing
 size. Low items appear on the shopping list with a suggested amount to buy.
