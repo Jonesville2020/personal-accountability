@@ -9,6 +9,10 @@ Open `index.html` in a browser. Routines, vacations, and daily check-offs are
 saved in that browser on that device using local storage; they are not synced
 to an account or sent to a server.
 
+The dashboard is designed for landscape. If you see the rotation prompt, turn
+your device sideways and turn off rotation lock if needed. The installed app
+requests landscape orientation, but device and browser support varies.
+
 The **Today** page records each check-in time, shows due/overdue routines, and
 lets you snooze a due reminder for 15 minutes. Enable browser notifications
 for phone alerts. Notifications depend on browser support and permission, and

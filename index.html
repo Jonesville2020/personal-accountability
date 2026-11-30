@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#f6f5ef">
+    <meta name="theme-color" content="#182c2b">
     <meta name="description" content="A practical daily routine planner for work, home, and family.">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -11,78 +11,88 @@
     <title>Steady Days</title>
   </head>
   <body>
+    <section class="rotate-prompt" id="rotate-prompt" role="dialog" aria-modal="true" aria-labelledby="rotate-title" tabindex="-1" hidden>
+      <div class="rotate-icon" aria-hidden="true">↻</div>
+      <h1 id="rotate-title">Turn your phone sideways</h1>
+      <p>Steady Days is designed for landscape. Rotate your device to see your dashboard.</p>
+      <p class="rotate-hint">If the screen doesn't turn, check that rotation lock is off.</p>
+    </section>
     <main class="app-shell">
-      <header class="topbar">
+      <aside class="sidebar">
         <a class="brand" href="./" aria-label="Steady Days home">
           <span class="brand-mark" aria-hidden="true">S</span>
-          <span>Steady Days</span>
+          <span class="brand-name">Steady Days <small>PERSONAL HQ</small></span>
         </a>
+        <nav class="view-tabs" aria-label="Planner sections">
+          <button class="view-tab is-active" type="button" data-view="today" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span> Today</button>
+          <button class="view-tab" type="button" data-view="routines"><span class="nav-icon" aria-hidden="true">☷</span> Routines</button>
+          <button class="view-tab" type="button" data-view="home"><span class="nav-icon" aria-hidden="true">⌂</span> Home</button>
+          <button class="view-tab" type="button" data-view="away"><span class="nav-icon" aria-hidden="true">◷</span> Time away</button>
+        </nav>
+        <p class="sidebar-note">YOUR LIFE,<br>IN GOOD HANDS.</p>
+      </aside>
+      <header class="topbar">
+        <div>
+          <p class="header-label">YOUR PERSONAL DASHBOARD</p>
+          <p class="header-title">Keep life moving.</p>
+        </div>
         <span class="today-label" id="today-label"></span>
       </header>
 
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">A ROUTINE THAT MAKES ROOM FOR REAL LIFE</p>
-        <h1 id="page-title">Take care of<br>what matters.</h1>
-        <p class="intro-copy">Work, home, and family—one manageable step at a time.</p>
-      </section>
-
-      <nav class="view-tabs" aria-label="Planner sections">
-        <button class="view-tab is-active" type="button" data-view="today" aria-current="page">Today</button>
-        <button class="view-tab" type="button" data-view="routines">Routines</button>
-        <button class="view-tab" type="button" data-view="home">Home</button>
-        <button class="view-tab" type="button" data-view="away">Time away</button>
-      </nav>
-
       <section id="today-view" class="view-panel" aria-labelledby="today-heading">
-        <div class="notice-stack">
-          <p class="notice holiday-notice" id="holiday-notice" hidden></p>
-          <p class="notice vacation-notice" id="vacation-notice" hidden></p>
-          <p class="next-holiday" id="next-holiday"></p>
-        </div>
-
-        <section class="work-card" id="work-card" aria-label="Usual workday schedule" hidden>
-          <div class="work-icon" aria-hidden="true">↗</div>
-          <div>
-            <p class="work-card-title" id="work-card-title">Your usual workday</p>
-            <p class="work-hours">Leave by <strong>5:35 a.m.</strong><span>·</span> Work <strong>6 a.m.–5 p.m.</strong><span>·</span> Home by <strong>5:25 p.m.</strong></p>
-          </div>
-        </section>
-
-        <section class="progress-card" aria-label="Today's progress">
-          <div class="progress-copy">
-            <span class="progress-title" id="progress-title">Today's plan</span>
-            <span class="progress-count" id="progress-count">0 of 0 done</span>
-          </div>
-          <div class="progress-track" role="progressbar" aria-label="Daily routine progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
-            <span class="progress-fill" id="progress-fill"></span>
-          </div>
-        </section>
-        <section class="reminder-card" aria-label="Reminder settings">
-          <div>
-            <p class="reminder-title">Stay on top of it</p>
-            <p class="reminder-copy" id="reminder-status">Due alerts work while this app is open. Allow notifications for a phone alert.</p>
-          </div>
-          <button class="secondary-button compact-button" id="enable-notifications" type="button">Enable alerts</button>
-        </section>
-
-        <div class="section-heading today-heading">
-          <div>
-            <p class="eyebrow">YOUR DAY, MADE A LITTLE EASIER</p>
-            <h2 id="today-heading">Today's checklist</h2>
-          </div>
-          <button class="text-button" id="reset-button" type="button">Reset today</button>
-        </div>
-        <ul class="task-list" id="task-list" aria-live="polite"></ul>
-        <section class="activity-section" aria-labelledby="activity-heading">
-          <div class="section-heading activity-heading">
+        <div class="today-main">
+          <div class="section-heading today-heading">
             <div>
-              <p class="eyebrow">A TIMESTAMPED CHECK-IN</p>
-              <h2 id="activity-heading">Recent activity</h2>
+              <p class="eyebrow">YOUR DAY, MADE A LITTLE EASIER</p>
+              <h2 id="today-heading">Today's checklist</h2>
             </div>
+            <button class="text-button" id="reset-button" type="button">Reset today</button>
           </div>
-          <ul class="activity-list" id="activity-list"></ul>
-        </section>
-        <p class="privacy-note" id="status-note" role="status">Saved on this device only.</p>
+          <ul class="task-list" id="task-list" aria-live="polite"></ul>
+          <p class="privacy-note" id="status-note" role="status">Saved on this device only.</p>
+        </div>
+        <div class="today-side">
+          <div class="notice-stack">
+            <p class="notice holiday-notice" id="holiday-notice" hidden></p>
+            <p class="notice vacation-notice" id="vacation-notice" hidden></p>
+            <p class="next-holiday" id="next-holiday"></p>
+          </div>
+
+          <section class="work-card" id="work-card" aria-label="Usual workday schedule" hidden>
+            <div class="work-icon" aria-hidden="true">↗</div>
+            <div>
+              <p class="work-card-title" id="work-card-title">Your usual workday</p>
+              <p class="work-hours">Leave by <strong>5:35 a.m.</strong><span>·</span> Work <strong>6 a.m.–5 p.m.</strong><span>·</span> Home by <strong>5:25 p.m.</strong></p>
+            </div>
+          </section>
+
+          <section class="progress-card" aria-label="Today's progress">
+            <div class="progress-copy">
+              <span class="progress-title" id="progress-title">Today's plan</span>
+              <span class="progress-count" id="progress-count">0 of 0 done</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Daily routine progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+              <span class="progress-fill" id="progress-fill"></span>
+            </div>
+          </section>
+          <section class="reminder-card" aria-label="Reminder settings">
+            <div>
+              <p class="reminder-title">Stay on top of it</p>
+              <p class="reminder-copy" id="reminder-status">Due alerts work while this app is open. Allow notifications for a phone alert.</p>
+            </div>
+            <button class="secondary-button compact-button" id="enable-notifications" type="button">Enable alerts</button>
+          </section>
+
+          <section class="activity-section" aria-labelledby="activity-heading">
+            <div class="section-heading activity-heading">
+              <div>
+                <p class="eyebrow">A TIMESTAMPED CHECK-IN</p>
+                <h2 id="activity-heading">Recent activity</h2>
+              </div>
+            </div>
+            <ul class="activity-list" id="activity-list"></ul>
+          </section>
+        </div>
       </section>
 
       <section id="routines-view" class="view-panel" aria-labelledby="routines-heading" hidden>

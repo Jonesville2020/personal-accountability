@@ -794,6 +794,29 @@ saveState();
 window.SteadyDaysHome.initialize(state, saveState, Planner.dateKey(), formatDate);
 updateReminderStatus();
 checkDueReminders();
+
+const rotatePrompt = document.querySelector("#rotate-prompt");
+const appShell = document.querySelector(".app-shell");
+const portraitViewport = window.matchMedia("(orientation: portrait)");
+const coarsePointer = window.matchMedia("(pointer: coarse)");
+
+function updateOrientation() {
+  const screenOrientation = window.screen.orientation?.type;
+  const portrait = coarsePointer.matches && screenOrientation
+    ? screenOrientation.startsWith("portrait")
+    : portraitViewport.matches;
+  const wasHidden = rotatePrompt.hidden;
+  rotatePrompt.hidden = !portrait;
+  appShell.inert = portrait;
+  if (portrait && wasHidden) rotatePrompt.focus();
+  if (!portrait && !wasHidden) document.querySelector(".view-tab.is-active")?.focus();
+}
+
+updateOrientation();
+portraitViewport.addEventListener("change", updateOrientation);
+coarsePointer.addEventListener("change", updateOrientation);
+window.screen.orientation?.addEventListener("change", updateOrientation);
+
 window.setInterval(() => {
   renderToday();
   checkDueReminders();
