@@ -6,6 +6,8 @@ const {
   getHoliday,
   getNevadaHolidays,
   isRoutineDue,
+  getRoutineDeadline,
+  getRoutineStatus,
 } = require("../planner.js");
 
 test("Nevada calendar includes observed federal and Nevada-specific holidays", () => {
@@ -41,4 +43,15 @@ test("routine schedule respects weekday, holiday, and vacation pause rules", () 
   assert.equal(isRoutineDue(routine, monday, null, null), true);
   assert.equal(isRoutineDue(routine, monday, null, vacation), false);
   assert.equal(isRoutineDue(routine, thanksgiving, holiday, null), false);
+});
+
+test("routine deadlines distinguish upcoming, due, and overdue check-ins", () => {
+  const date = dateFromKey("2026-11-30");
+  const routine = { time: "20:00" };
+
+  assert.equal(getRoutineDeadline(routine, date).getHours(), 20);
+  assert.equal(getRoutineStatus(routine, date, false, new Date(2026, 10, 30, 19, 59)), "upcoming");
+  assert.equal(getRoutineStatus(routine, date, false, new Date(2026, 10, 30, 20, 0)), "due");
+  assert.equal(getRoutineStatus(routine, date, false, new Date(2026, 10, 30, 20, 30)), "overdue");
+  assert.equal(getRoutineStatus(routine, date, true, new Date(2026, 10, 30, 21, 0)), "done");
 });

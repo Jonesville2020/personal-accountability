@@ -701,3 +701,408 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 }
+
+.reminder-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 11px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.reminder-title {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.reminder-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.reminder-card .secondary-button:disabled {
+  color: var(--green-dark);
+  cursor: default;
+  opacity: 0.8;
+}
+
+.task-row.is-overdue {
+  border-color: #e6b29f;
+  background: #fffaf7;
+}
+
+.task-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.task-details {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.is-overdue .task-details {
+  color: #a65339;
+  font-weight: 650;
+}
+
+.snooze-button {
+  flex: 0 0 auto;
+  padding: 6px 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: #65756d;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.activity-section {
+  margin-top: 25px;
+}
+
+.activity-heading {
+  margin-bottom: 10px;
+}
+
+.activity-heading h2 {
+  font-size: 19px;
+}
+
+.activity-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity-item {
+  display: grid;
+  grid-template-columns: 67px minmax(0, 1fr);
+  gap: 3px 8px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgb(255 254 250 / 75%);
+  font-size: 11px;
+}
+
+.activity-action {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.activity-text {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.activity-time {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.activity-empty {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.home-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 14px 0;
+}
+
+.summary-card {
+  display: grid;
+  gap: 3px;
+  padding: 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  text-align: center;
+}
+
+.summary-value {
+  color: var(--green-dark);
+  font-size: 19px;
+  line-height: 1;
+}
+
+.summary-card span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.home-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin: 14px 0;
+  padding: 4px;
+  border-radius: 12px;
+  background: #eaece5;
+}
+
+.home-tab {
+  min-height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.home-tab.is-active {
+  background: white;
+  color: var(--green-dark);
+  box-shadow: 0 1px 5px rgb(34 59 53 / 8%);
+}
+
+.inventory-form,
+.shopping-form,
+.donation-form {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--card);
+}
+
+.inventory-form label,
+.shopping-form label,
+.donation-form label {
+  display: grid;
+  gap: 6px;
+  color: #53625a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.inventory-form input,
+.inventory-form select,
+.shopping-form input,
+.donation-form input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.inventory-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.quantity-fields {
+  grid-template-columns: 0.6fr 1fr 0.9fr 0.9fr;
+}
+
+.quantity-fields .use-by-field {
+  grid-column: 1 / -1;
+}
+
+.shopping-form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.donation-form .primary-button,
+.inventory-form > .primary-button {
+  justify-self: start;
+}
+
+.inventory-list,
+.shopping-list,
+.donation-list {
+  display: grid;
+  gap: 9px;
+}
+
+.inventory-card,
+.shopping-card,
+.donation-card {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+}
+
+.inventory-card.is-low {
+  border-color: #e8c99e;
+}
+
+.inventory-card.is-expiring {
+  border-color: #e8b99c;
+}
+
+.inventory-card-top,
+.shopping-card,
+.donation-card {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inventory-details,
+.shopping-details,
+.donation-details {
+  min-width: 0;
+}
+
+.inventory-details h3,
+.shopping-details h3,
+.donation-details h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.inventory-meta,
+.shopping-details p,
+.donation-details p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.inventory-count {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 3px;
+  text-align: right;
+}
+
+.inventory-count strong {
+  font-size: 12px;
+}
+
+.inventory-count span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.inventory-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.inventory-flag {
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: #f0f3e9;
+  color: #65764f;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.low-flag {
+  background: #fff2dd;
+  color: #916227;
+}
+
+.expiry-flag {
+  background: #fff0e8;
+  color: #a35937;
+}
+
+.inventory-actions,
+.donation-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.quantity-button {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.quantity-caption {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.inventory-actions .delete-routine {
+  margin-left: auto;
+}
+
+.list-subheading {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.shopping-card {
+  align-items: center;
+}
+
+.shopping-card .primary-button,
+.shopping-card .secondary-button {
+  flex: 0 0 auto;
+}
+
+.donation-card {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.donation-actions {
+  flex: 0 0 100%;
+  justify-content: end;
+  margin-top: 0;
+}
+
+@media (max-width: 390px) {
+  .task-row {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .category-tag {
+    padding: 5px 6px;
+    font-size: 9px;
+  }
+
+  .inventory-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

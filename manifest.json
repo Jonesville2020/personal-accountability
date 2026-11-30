@@ -1,7 +1,7 @@
 {
-  "name": "Steady Days - Home and Work Planner",
+  "name": "Steady Days - Personal Life Manager",
   "short_name": "Steady Days",
-  "description": "A practical daily routine planner for work, home, and family.",
+  "description": "A practical personal life manager for routines, home, and family.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,13 +1,26 @@
 # Steady Days
 
 A phone-friendly planner for work preparation, family routines, cleaning
-rotations, holidays, and time away.
+rotations, household inventory, shopping, donations, holidays, and time away.
 
 ## Run locally
 
 Open `index.html` in a browser. Routines, vacations, and daily check-offs are
 saved in that browser on that device using local storage; they are not synced
 to an account or sent to a server.
+
+The **Today** page records each check-in time, shows due/overdue routines, and
+lets you snooze a due reminder for 15 minutes. Enable browser notifications
+for phone alerts. Notifications depend on browser support and permission, and
+are only checked while the app is open; this static site cannot guarantee
+alarms when the browser or phone has closed it.
+
+The **Home** page tracks pantry, household, and clothing items by quantity,
+shop-at threshold, desired amount to keep, use-by date, person, and clothing
+size. Low items appear on the shopping list with a suggested amount to buy.
+Surplus above the desired keep-at-home amount can be queued for donation without
+reducing the home count until you confirm it was donated. Add one-off shopping
+and donation items there as well.
 
 The starter schedule assumes a Monday–Thursday workweek, leaving by 5:35 a.m.
 and getting home by 5:25 p.m. It includes Sunday–Wednesday night-before work
@@ -29,5 +42,6 @@ Screen** option.
 
 ## Personalization
 
-Your schedule stays in the browser's local storage, so clearing browser data or
-switching devices will remove or not include your routines and vacation dates.
+Your routines, check-in history, inventory, shopping list, and vacation dates
+stay in the browser's local storage, so clearing browser data or switching
+devices will remove or not include your information.

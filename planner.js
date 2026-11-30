@@ -86,6 +86,20 @@
     return true;
   }
 
+  function getRoutineDeadline(routine, date) {
+    if (!/^\d{2}:\d{2}$/.test(routine.time || "")) return null;
+    const [hours, minutes] = routine.time.split(":").map(Number);
+    if (hours > 23 || minutes > 59) return null;
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate(), hours, minutes);
+  }
+
+  function getRoutineStatus(routine, date, completed, now = new Date()) {
+    if (completed) return "done";
+    const deadline = getRoutineDeadline(routine, date);
+    if (!deadline || deadline.getTime() > now.getTime()) return "upcoming";
+    return now.getTime() - deadline.getTime() >= 30 * 60 * 1000 ? "overdue" : "due";
+  }
+
   const planner = {
     WEEKDAYS,
     dateKey,
@@ -95,6 +109,8 @@
     getHoliday,
     getActiveVacation,
     isRoutineDue,
+    getRoutineDeadline,
+    getRoutineStatus,
   };
 
   root.SteadyDaysPlanner = planner;

@@ -29,6 +29,7 @@
       <nav class="view-tabs" aria-label="Planner sections">
         <button class="view-tab is-active" type="button" data-view="today" aria-current="page">Today</button>
         <button class="view-tab" type="button" data-view="routines">Routines</button>
+        <button class="view-tab" type="button" data-view="home">Home</button>
         <button class="view-tab" type="button" data-view="away">Time away</button>
       </nav>
 
@@ -56,6 +57,13 @@
             <span class="progress-fill" id="progress-fill"></span>
           </div>
         </section>
+        <section class="reminder-card" aria-label="Reminder settings">
+          <div>
+            <p class="reminder-title">Stay on top of it</p>
+            <p class="reminder-copy" id="reminder-status">Due alerts work while this app is open. Allow notifications for a phone alert.</p>
+          </div>
+          <button class="secondary-button compact-button" id="enable-notifications" type="button">Enable alerts</button>
+        </section>
 
         <div class="section-heading today-heading">
           <div>
@@ -65,6 +73,15 @@
           <button class="text-button" id="reset-button" type="button">Reset today</button>
         </div>
         <ul class="task-list" id="task-list" aria-live="polite"></ul>
+        <section class="activity-section" aria-labelledby="activity-heading">
+          <div class="section-heading activity-heading">
+            <div>
+              <p class="eyebrow">A TIMESTAMPED CHECK-IN</p>
+              <h2 id="activity-heading">Recent activity</h2>
+            </div>
+          </div>
+          <ul class="activity-list" id="activity-list"></ul>
+        </section>
         <p class="privacy-note" id="status-note" role="status">Saved on this device only.</p>
       </section>
 
@@ -78,6 +95,104 @@
         <p class="section-copy">Work prep is set for Sunday through Wednesday nights. Cleaning is a short room reset, spread across the week. Change any days or pause rules below.</p>
         <form class="routine-editor new-routine-form" id="new-routine-form"></form>
         <div class="routine-list" id="routine-list"></div>
+      </section>
+
+      <section id="home-view" class="view-panel" aria-labelledby="home-heading" hidden>
+        <div class="section-heading page-heading">
+          <div>
+            <p class="eyebrow">KNOW WHAT YOU HAVE BEFORE YOU SHOP</p>
+            <h2 id="home-heading">Home inventory</h2>
+          </div>
+        </div>
+        <div class="home-summary" id="home-summary"></div>
+        <nav class="home-tabs" aria-label="Home management sections">
+          <button class="home-tab is-active" type="button" data-home-view="inventory" aria-current="page">Inventory</button>
+          <button class="home-tab" type="button" data-home-view="shopping">Shopping</button>
+          <button class="home-tab" type="button" data-home-view="donate">Donate</button>
+        </nav>
+        <section class="home-panel" id="inventory-panel" aria-label="Household inventory">
+          <p class="section-copy">Track pantry and household supplies, and keep a simple count of clothing by person and size. Low items feed the shopping list; near-dated food is flagged to use first.</p>
+          <form class="inventory-form" id="inventory-form">
+            <label>
+              <span>Item</span>
+              <input name="name" maxlength="80" placeholder="e.g. milk, kids' socks" required>
+            </label>
+            <div class="inventory-fields">
+              <label>
+                <span>Type</span>
+                <select name="category">
+                  <option value="pantry">Pantry / food</option>
+                  <option value="household">Household</option>
+                  <option value="clothing">Clothing</option>
+                </select>
+              </label>
+              <label>
+                <span>For / person</span>
+                <input name="owner" maxlength="40" placeholder="e.g. Sam, kids">
+              </label>
+              <label class="clothing-field">
+                <span>Size</span>
+                <input name="size" maxlength="30" placeholder="e.g. youth M">
+              </label>
+            </div>
+            <div class="inventory-fields quantity-fields">
+              <label>
+                <span>Have</span>
+                <input name="quantity" type="number" min="0" step="1" value="0" required>
+              </label>
+              <label>
+                <span>Unit</span>
+                <input name="unit" maxlength="20" value="items" placeholder="cans, packs…">
+              </label>
+              <label>
+                <span>Shop when at</span>
+                <input name="minimum" type="number" min="0" step="1" value="1" required>
+              </label>
+              <label>
+                <span>Keep on hand</span>
+                <input name="target" type="number" min="0" step="1" value="3" required>
+              </label>
+              <label class="use-by-field">
+                <span>Use by / best by</span>
+                <input name="expires" type="date">
+              </label>
+            </div>
+            <button class="primary-button" type="submit">Add to inventory</button>
+          </form>
+          <div class="inventory-list" id="inventory-list"></div>
+        </section>
+        <section class="home-panel" id="shopping-panel" aria-label="Shopping list" hidden>
+          <p class="section-copy">Items at or below your “shop when at” number appear here automatically. Add one-off items, too.</p>
+          <form class="shopping-form" id="shopping-form">
+            <label>
+              <span>Add to shopping list</span>
+              <input name="name" maxlength="80" placeholder="e.g. birthday cards" required>
+            </label>
+            <button class="primary-button" type="submit">Add item</button>
+          </form>
+          <div class="shopping-list" id="shopping-list"></div>
+        </section>
+        <section class="home-panel" id="donate-panel" aria-label="Donation pile" hidden>
+          <p class="section-copy">Add extras here before they leave the house. For tracked inventory, queue only the surplus above your keep-at-home minimum; confirm after the donation is actually dropped off.</p>
+          <form class="donation-form" id="donation-form">
+            <label>
+              <span>Extra to donate</span>
+              <input name="name" maxlength="80" placeholder="e.g. outgrown winter coats" required>
+            </label>
+            <div class="inventory-fields">
+              <label>
+                <span>For / person</span>
+                <input name="owner" maxlength="40" placeholder="e.g. kids">
+              </label>
+              <label>
+                <span>Size / amount</span>
+                <input name="details" maxlength="40" placeholder="e.g. size 6, 3 bags">
+              </label>
+            </div>
+            <button class="primary-button" type="submit">Add to donation pile</button>
+          </form>
+          <div class="donation-list" id="donation-list"></div>
+        </section>
       </section>
 
       <section id="away-view" class="view-panel" aria-labelledby="away-heading" hidden>
@@ -111,6 +226,7 @@
       <footer class="footer-note">Steady is better than perfect.</footer>
     </main>
     <script src="./planner.js" defer></script>
+    <script src="./home.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>
