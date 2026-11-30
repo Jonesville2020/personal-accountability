@@ -1,0 +1,375 @@
+:root {
+  color-scheme: light;
+  --ink: #223b35;
+  --muted: #74817b;
+  --paper: #f6f5ef;
+  --card: #fffefa;
+  --line: #e8e8df;
+  --green: #2f7864;
+  --green-dark: #245e50;
+  --pale-green: #e8f1e9;
+  --coral: #e89172;
+  font-family: ui-rounded, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 90% 4%, rgb(232 241 233 / 75%), transparent 29rem),
+    var(--paper);
+  color: var(--ink);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.app-shell {
+  width: min(100% - 36px, 620px);
+  margin: 0 auto;
+  padding: max(24px, env(safe-area-inset-top)) 0 max(30px, env(safe-area-inset-bottom));
+}
+
+.topbar,
+.brand,
+.section-heading,
+.progress-copy,
+.task-row,
+.add-form {
+  display: flex;
+  align-items: center;
+}
+
+.topbar,
+.section-heading,
+.progress-copy {
+  justify-content: space-between;
+}
+
+.brand {
+  gap: 9px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--green);
+  color: white;
+  font-size: 19px;
+}
+
+.today-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.intro {
+  padding: 62px 0 30px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin: 13px 0 12px;
+  font-size: clamp(38px, 10vw, 58px);
+  font-weight: 720;
+  letter-spacing: -0.065em;
+  line-height: 1.02;
+}
+
+.intro-copy {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.progress-card {
+  padding: 19px 20px 20px;
+  border: 1px solid rgb(47 120 100 / 8%);
+  border-radius: 18px;
+  background: var(--pale-green);
+}
+
+.progress-copy {
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.progress-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.progress-count {
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgb(47 120 100 / 14%);
+}
+
+.progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width 180ms ease;
+}
+
+.checklist-section {
+  margin-top: 37px;
+}
+
+.section-heading {
+  align-items: end;
+  margin-bottom: 15px;
+}
+
+h2 {
+  margin: 5px 0 0;
+  font-size: 23px;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+}
+
+.text-button {
+  padding: 8px 0 5px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.text-button:hover {
+  color: var(--green-dark);
+}
+
+.task-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-row {
+  min-height: 61px;
+  gap: 13px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 2px 6px rgb(34 59 53 / 2%);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.task-row.is-done {
+  border-color: #dce9dd;
+  background: #f8fbf6;
+}
+
+.task-toggle {
+  display: grid;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  place-items: center;
+  border: 1.5px solid #c9d2c9;
+  border-radius: 9px;
+  background: white;
+  color: white;
+  cursor: pointer;
+}
+
+.task-row.is-done .task-toggle {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.task-toggle:focus-visible,
+.delete-button:focus-visible,
+.text-button:focus-visible,
+.add-button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgb(47 120 100 / 35%);
+  outline-offset: 2px;
+}
+
+.checkmark {
+  visibility: hidden;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.is-done .checkmark {
+  visibility: visible;
+}
+
+.task-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1.35;
+}
+
+.is-done .task-text {
+  color: #788780;
+  text-decoration: line-through;
+  text-decoration-color: #a4b7a9;
+}
+
+.delete-button {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #9aa49c;
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.delete-button:hover {
+  background: #f9ece6;
+  color: #aa6045;
+}
+
+.empty-state {
+  padding: 22px 18px;
+  border: 1px dashed #d8ddd2;
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.add-form {
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.add-form input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.add-form input::placeholder {
+  color: #9ba49d;
+}
+
+.add-button {
+  display: grid;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 14px;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  font-size: 26px;
+  font-weight: 400;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.add-button:hover {
+  transform: translateY(-1px);
+  background: var(--green-dark);
+}
+
+.privacy-note {
+  margin: 12px 0 0;
+  color: #89948c;
+  font-size: 11px;
+  text-align: center;
+}
+
+.footer-note {
+  margin-top: 42px;
+  color: #9aa49c;
+  font-size: 12px;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 600px) {
+  .intro {
+    padding-top: 74px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
