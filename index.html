@@ -4,58 +4,113 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f6f5ef">
-    <meta name="description" content="A gentle daily checklist for your small wins.">
+    <meta name="description" content="A practical daily routine planner for work, home, and family.">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./styles.css">
-    <title>Tiny Wins</title>
+    <title>Steady Days</title>
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar">
-        <a class="brand" href="./" aria-label="Tiny Wins home">
-          <span class="brand-mark" aria-hidden="true">✳</span>
-          <span>Tiny Wins</span>
+        <a class="brand" href="./" aria-label="Steady Days home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Steady Days</span>
         </a>
         <span class="today-label" id="today-label"></span>
       </header>
 
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">YOUR DAY, AT YOUR PACE</p>
-        <h1 id="page-title">A little progress<br>is still progress.</h1>
-        <p class="intro-copy">Keep it small. Show up for what matters.</p>
+        <p class="eyebrow">A ROUTINE THAT MAKES ROOM FOR REAL LIFE</p>
+        <h1 id="page-title">Take care of<br>what matters.</h1>
+        <p class="intro-copy">Work, home, and family—one manageable step at a time.</p>
       </section>
 
-      <section class="progress-card" aria-label="Today's progress">
-        <div class="progress-copy">
-          <span class="progress-title" id="progress-title">Your daily check-in</span>
-          <span class="progress-count" id="progress-count">0 of 0 done</span>
-        </div>
-        <div class="progress-track" role="progressbar" aria-label="Daily checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
-          <span class="progress-fill" id="progress-fill"></span>
-        </div>
-      </section>
+      <nav class="view-tabs" aria-label="Planner sections">
+        <button class="view-tab is-active" type="button" data-view="today" aria-current="page">Today</button>
+        <button class="view-tab" type="button" data-view="routines">Routines</button>
+        <button class="view-tab" type="button" data-view="away">Time away</button>
+      </nav>
 
-      <section class="checklist-section" aria-labelledby="checklist-title">
-        <div class="section-heading">
+      <section id="today-view" class="view-panel" aria-labelledby="today-heading">
+        <div class="notice-stack">
+          <p class="notice holiday-notice" id="holiday-notice" hidden></p>
+          <p class="notice vacation-notice" id="vacation-notice" hidden></p>
+          <p class="next-holiday" id="next-holiday"></p>
+        </div>
+
+        <section class="work-card" id="work-card" aria-label="Usual workday schedule" hidden>
+          <div class="work-icon" aria-hidden="true">↗</div>
           <div>
-            <p class="eyebrow">THE SMALL STUFF ADDS UP</p>
-            <h2 id="checklist-title">My checklist</h2>
+            <p class="work-card-title" id="work-card-title">Your usual workday</p>
+            <p class="work-hours">Leave by <strong>5:35 a.m.</strong><span>·</span> Work <strong>6 a.m.–5 p.m.</strong><span>·</span> Home by <strong>5:25 p.m.</strong></p>
+          </div>
+        </section>
+
+        <section class="progress-card" aria-label="Today's progress">
+          <div class="progress-copy">
+            <span class="progress-title" id="progress-title">Today's plan</span>
+            <span class="progress-count" id="progress-count">0 of 0 done</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Daily routine progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+        </section>
+
+        <div class="section-heading today-heading">
+          <div>
+            <p class="eyebrow">YOUR DAY, MADE A LITTLE EASIER</p>
+            <h2 id="today-heading">Today's checklist</h2>
           </div>
           <button class="text-button" id="reset-button" type="button">Reset today</button>
         </div>
         <ul class="task-list" id="task-list" aria-live="polite"></ul>
-
-        <form class="add-form" id="add-form">
-          <label class="sr-only" for="new-task">Add a small action</label>
-          <input id="new-task" name="task" maxlength="100" placeholder="Add a small action…" autocomplete="off" required>
-          <button class="add-button" type="submit" aria-label="Add action">+</button>
-        </form>
-        <p class="privacy-note">Just for you. Your list stays on this device.</p>
+        <p class="privacy-note" id="status-note" role="status">Saved on this device only.</p>
       </section>
 
-      <footer class="footer-note">One thing at a time is enough.</footer>
+      <section id="routines-view" class="view-panel" aria-labelledby="routines-heading" hidden>
+        <div class="section-heading page-heading">
+          <div>
+            <p class="eyebrow">REPEATABLE, NOT PERFECT</p>
+            <h2 id="routines-heading">Your routines</h2>
+          </div>
+        </div>
+        <p class="section-copy">Work prep is set for Sunday through Wednesday nights. Cleaning is a short room reset, spread across the week. Change any days or pause rules below.</p>
+        <form class="routine-editor new-routine-form" id="new-routine-form"></form>
+        <div class="routine-list" id="routine-list"></div>
+      </section>
+
+      <section id="away-view" class="view-panel" aria-labelledby="away-heading" hidden>
+        <div class="section-heading page-heading">
+          <div>
+            <p class="eyebrow">REST COUNTS, TOO</p>
+            <h2 id="away-heading">Time away</h2>
+          </div>
+        </div>
+        <p class="section-copy">Add a vacation or time off. Routines marked “Pause on vacation” will stay off your checklist for those dates; your other routines can stay on.</p>
+        <form class="vacation-form" id="vacation-form">
+          <label>
+            <span>What should we call it?</span>
+            <input id="vacation-name" name="name" maxlength="60" placeholder="Vacation, long weekend…" required>
+          </label>
+          <div class="date-fields">
+            <label>
+              <span>Starts</span>
+              <input id="vacation-start" name="start" type="date" required>
+            </label>
+            <label>
+              <span>Ends</span>
+              <input id="vacation-end" name="end" type="date" required>
+            </label>
+          </div>
+          <button class="primary-button" type="submit">Add time away</button>
+        </form>
+        <div class="vacation-list" id="vacation-list"></div>
+      </section>
+
+      <footer class="footer-note">Steady is better than perfect.</footer>
     </main>
+    <script src="./planner.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>

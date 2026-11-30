@@ -1,7 +1,7 @@
 {
-  "name": "Tiny Wins - Personal Checklist",
-  "short_name": "Tiny Wins",
-  "description": "A gentle daily checklist for your small wins.",
+  "name": "Steady Days - Home and Work Planner",
+  "short_name": "Steady Days",
+  "description": "A practical daily routine planner for work, home, and family.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
